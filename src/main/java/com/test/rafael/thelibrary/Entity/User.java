@@ -12,6 +12,7 @@ import org.springframework.data.annotation.CreatedDate;
 
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "tb_user")
@@ -34,6 +35,13 @@ public class User {
     @Column(name="updated_at")
     @UpdateTimestamp
     private LocalDateTime updatedAt;
+    @OneToMany
+    @JoinTable(
+            name = "tb_user_books",
+            joinColumns = @JoinColumn(name="user_id"),
+            inverseJoinColumns = @JoinColumn(name = "book_id")
+    )
+    private List<Book> books;
 
 
 }

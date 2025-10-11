@@ -10,14 +10,15 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
-@Table(name = "tb_books")
+@Table(name = "tb_book")
 @NoArgsConstructor
 @AllArgsConstructor
 @Setter
 @Getter
-public class Books {
+public class Book {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -27,8 +28,17 @@ public class Books {
     private String synopsis;
     @Column(name = "release_date")
     private LocalDate releaseDate;
+    private double rating;
     @CreationTimestamp
     private LocalDateTime createdAt;
     @UpdateTimestamp
     private LocalDateTime updatedAt;
+    @ManyToMany
+    @JoinTable(
+            name = "tb_book_literarygenre",
+            joinColumns = @JoinColumn(name = "book_id"),
+            inverseJoinColumns = @JoinColumn(name = "literarygenre_id")
+    )
+    private List<LiteraryGenre> literaryGenre;
+
 }
