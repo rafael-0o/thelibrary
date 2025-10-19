@@ -1,10 +1,7 @@
 package com.test.rafael.thelibrary.Entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Table(name = "tb_literary_genre")
@@ -12,6 +9,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Setter
 @Getter
+@Builder
 public class LiteraryGenre {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
