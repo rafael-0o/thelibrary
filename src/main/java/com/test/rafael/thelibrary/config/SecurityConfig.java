@@ -23,6 +23,7 @@ public class SecurityConfig  {
                 .csrf(csrf-> csrf.disable())
                 .sessionManagement(session-> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize-> authorize
+                    .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.POST,"/thelibrary/auth/register").permitAll()
                         .requestMatchers(HttpMethod.POST, "/thelibrary/auth/login").permitAll().anyRequest().authenticated())
                 .build();

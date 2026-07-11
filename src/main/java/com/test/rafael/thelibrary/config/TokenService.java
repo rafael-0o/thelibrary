@@ -10,7 +10,7 @@ import java.time.Instant;
 
 @Component
 public class TokenService {
-    @Value("${spring.thelibrary.security.secret}")
+    @Value("${spring.thelibrary.security.secret:defaultSecretKeyForDevOnly}")
     private String secret;
 
     public String generateToken(User user) {
@@ -21,6 +21,7 @@ public class TokenService {
                 .withClaim("name", user.getUsername())
                 .withExpiresAt(Instant.now().plusSeconds(86400))
                 .withIssuedAt(Instant.now())
+                .withIssuer("thelibrary")
                 .sign(algorithm);
     }
 }
