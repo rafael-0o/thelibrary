@@ -1,4 +1,5 @@
 package com.test.rafael.thelibrary.Controller.Request;
 
-public record LiteraryGenreRequest(String name) {
+import jakarta.validation.constraints.NotEmpty;
+public record LiteraryGenreRequest(@NotEmpty(message = "Name is required") String name) {
 }

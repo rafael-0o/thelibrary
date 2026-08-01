@@ -24,5 +24,18 @@ public class TokenService {
                 .withIssuer("thelibrary")
                 .sign(algorithm);
     }
+
+    public Optional<JWTUserData> verifyUserToken(String token){
+        try{
+            Algorithm algorithm = Algorithm.HMAC256(secret);
+            DecodeJWT decodeJWT = JWT.require(algorithm).build().verify(token);
+            return Optional.of(JWTUserData.builder().id(decodeJWT.getClaim("UserId").asLong())
+            .username(decodeJWT.getClaim("name").asString())
+            .email(decodeJWT.getSubject())
+            .build());
+        } catch(JWTVerificationExeption ex){
+            return Optional.empty();
+        }
+    }
 }
 

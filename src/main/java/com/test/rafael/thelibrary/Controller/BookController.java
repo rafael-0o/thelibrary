@@ -9,7 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Optional;
 
@@ -20,7 +20,7 @@ public class BookController {
     private final BookService bookService;
 
     @PostMapping("/create")
-    public ResponseEntity<BookResponse> create(@RequestBody BookRequest bookRequest){
+    public ResponseEntity<BookResponse> create(@Valid @RequestBody BookRequest bookRequest){
         Book newBook = BookMapper.toBook(bookRequest);
         Book savedBook = bookService.create(newBook);
         return ResponseEntity.status(HttpStatus.CREATED).body(BookMapper.toBookResponse(savedBook));
@@ -41,7 +41,7 @@ public class BookController {
                 .orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/update/{id}")
-    public ResponseEntity<BookResponse> update(@PathVariable Long id, @RequestBody BookRequest bookRequest){
+    public ResponseEntity<BookResponse> update(@PathVariable Long id, @Valid @RequestBody BookRequest bookRequest){
         return bookService.update(id,BookMapper.toBook(bookRequest))
                 .map(book -> ResponseEntity.ok(BookMapper.toBookResponse(book)))
                 .orElse(ResponseEntity.notFound().build());

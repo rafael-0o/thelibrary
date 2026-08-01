@@ -12,7 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Optional;
 
@@ -25,7 +25,7 @@ import static com.test.rafael.thelibrary.Mapper.LiteraryGenreMapper.toLiteraryGe
 public class LiteraryGenreController {
     private final LiteraryGenreService literaryGenreService;
     @PostMapping("/create")
-    public ResponseEntity<LiteraryGenreResponse> create(@RequestBody LiteraryGenreRequest literaryGenreRequest){
+    public ResponseEntity<LiteraryGenreResponse> create(@Valid @RequestBody LiteraryGenreRequest literaryGenreRequest){
         LiteraryGenre newLiteraryGenre = toLiteraryGenre(literaryGenreRequest);
         LiteraryGenre savedLiteraryGenre = literaryGenreService.create(newLiteraryGenre);
         return ResponseEntity.status(HttpStatus.CREATED).body(toLiteraryGenreResponse(savedLiteraryGenre));
@@ -45,7 +45,7 @@ public class LiteraryGenreController {
                 .orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/update/{id}")
-    public ResponseEntity<LiteraryGenreResponse> update(@PathVariable Long id, @RequestBody LiteraryGenreRequest literaryGenreRequest){
+    public ResponseEntity<LiteraryGenreResponse> update(@PathVariable Long id, @Valid @RequestBody LiteraryGenreRequest literaryGenreRequest){
         return literaryGenreService.update(id,LiteraryGenreMapper.toLiteraryGenre(literaryGenreRequest))
                 .map(literaryGenre -> ResponseEntity.ok(LiteraryGenreMapper.toLiteraryGenreResponse(literaryGenre)))
                 .orElse(ResponseEntity.notFound().build());
