@@ -16,4 +16,6 @@ public class AuthService implements UserDetailsService {
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         return userRepository.findUserByEmail(username).orElseThrow(()->new UsernameNotFoundException("User or password not found"));
     }
+
+    
 }

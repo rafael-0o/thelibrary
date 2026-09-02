@@ -2,6 +2,7 @@ package com.test.rafael.thelibrary.Entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -20,13 +21,14 @@ import java.util.List;
 @AllArgsConstructor
 @Setter
 @Getter
+@Builder
 public class User implements UserDetails {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
     @Column(length = 100, nullable = false)
     private String username;
-    @Column(length = 50, nullable = false)
+    @Column(length = 100, nullable = false)
     private String password;
     @Column(nullable = false)
     private String email;
@@ -36,13 +38,7 @@ public class User implements UserDetails {
     @Column(name="updated_at")
     @UpdateTimestamp
     private LocalDateTime updatedAt;
-    @OneToMany
-    @JoinTable(
-            name = "tb_user_books",
-            joinColumns = @JoinColumn(name="user_id"),
-            inverseJoinColumns = @JoinColumn(name = "book_id")
-    )
-    private List<Book> books;
+ 
 
 
     @Override
