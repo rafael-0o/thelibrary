@@ -22,7 +22,7 @@ public class Book {
     private Long id;
     @Column(length = 100, nullable = false)
     private String name;
-    @Column(length = 550, nullable = false)
+    @Column(length = 200)
     private String synopsis;
     @Column(name = "release_date")
     private LocalDate releaseDate;

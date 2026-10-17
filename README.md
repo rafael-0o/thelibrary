@@ -11,7 +11,7 @@ O **The Library** é um backend desenvolvido com Spring Boot que expõe endpoint
 - Gerenciar gêneros literários (criar, listar, buscar, atualizar e excluir)
 - Relacionar livros com um ou mais gêneros literários
 
-Todos os endpoints, exceto login (e registro, quando implementado), exigem autenticação via header `Authorization: Bearer <token>`.
+Todos os endpoints, exceto registro e login, exigem autenticação via header `Authorization: Bearer <token>`.
 
 ## Features
 
@@ -133,6 +133,7 @@ O token é obtido no login e expira em **24 horas**.
 
 | Método | Endpoint | Auth | Body |
 |---|---|---|---|
+| `POST` | `/thelibrary/auth/register` | Não | Sim |
 | `POST` | `/thelibrary/auth/login` | Não | Sim |
 | `POST` | `/thelibrary/literarygenre/create` | Sim | Sim |
 | `GET` | `/thelibrary/literarygenre/get` | Sim | Não |
@@ -145,11 +146,45 @@ O token é obtido no login e expira em **24 horas**.
 | `PUT` | `/thelibrary/book/update/{id}` | Sim | Sim |
 | `DELETE` | `/thelibrary/book/delete/{id}` | Sim | Não |
 
-> A rota `POST /thelibrary/auth/register` está liberada na configuração de segurança, mas ainda **não possui controller implementado**.
-
 ---
 
 ### Autenticação
+
+#### `POST /thelibrary/auth/register`
+
+Cadastra um usuário. Não exige autenticação.
+
+**Headers:**
+
+```http
+Content-Type: application/json
+```
+
+**Request body:**
+
+```json
+{
+  "username": "usuario",
+  "email": "usuario@email.com",
+  "password": "senha123"
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `username` | string | Sim | Nome do usuário |
+| `email` | string | Sim | E-mail do usuário |
+| `password` | string | Sim | Senha do usuário |
+
+**Resposta `201 Created`:**
+
+```json
+{
+  "id": 1,
+  "username": "usuario",
+  "email": "usuario@email.com"
+}
+```
 
 #### `POST /thelibrary/auth/login`
 
