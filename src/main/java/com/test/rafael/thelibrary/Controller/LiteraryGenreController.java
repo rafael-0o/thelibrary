@@ -13,8 +13,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
-import java.util.List;
 import java.util.Optional;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import static com.test.rafael.thelibrary.Mapper.LiteraryGenreMapper.toLiteraryGenre;
 import static com.test.rafael.thelibrary.Mapper.LiteraryGenreMapper.toLiteraryGenreResponse;
@@ -31,11 +33,9 @@ public class LiteraryGenreController {
         return ResponseEntity.status(HttpStatus.CREATED).body(toLiteraryGenreResponse(savedLiteraryGenre));
     }
     @GetMapping("/get")
-    public ResponseEntity<List<LiteraryGenreResponse>> getAll(){
-        List<LiteraryGenreResponse> literaryGenreResponses = literaryGenreService.getAll()
-                .stream()
-                .map(literaryGenre -> toLiteraryGenreResponse(literaryGenre))
-                .toList();
+    public ResponseEntity<Page<LiteraryGenreResponse>> getAll(Pageable pageable){
+        Page<LiteraryGenreResponse> literaryGenreResponses = literaryGenreService.getAll(pageable)
+                .map(literaryGenre -> toLiteraryGenreResponse(literaryGenre));
         return ResponseEntity.ok(literaryGenreResponses);
     }
     @GetMapping("/get/{id}")
@@ -46,9 +46,8 @@ public class LiteraryGenreController {
     }
     @PutMapping("/update/{id}")
     public ResponseEntity<LiteraryGenreResponse> update(@PathVariable Long id, @Valid @RequestBody LiteraryGenreRequest literaryGenreRequest){
-        return literaryGenreService.update(id,LiteraryGenreMapper.toLiteraryGenre(literaryGenreRequest))
-                .map(literaryGenre -> ResponseEntity.ok(LiteraryGenreMapper.toLiteraryGenreResponse(literaryGenre)))
-                .orElse(ResponseEntity.notFound().build());
+        LiteraryGenre literaryGenre = literaryGenreService.update(id, LiteraryGenreMapper.toLiteraryGenre(literaryGenreRequest));
+        return ResponseEntity.ok(LiteraryGenreMapper.toLiteraryGenreResponse(literaryGenre));
     }
 
     @DeleteMapping("/delete/{id}")

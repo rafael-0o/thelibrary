@@ -9,6 +9,7 @@ import com.test.rafael.thelibrary.Service.UserService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.web.bind.annotation.RequestBody;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.security.core.Authentication;
@@ -33,13 +34,13 @@ public class AuthController {
     private final TokenService tokenService;
     private final UserService userService;
     @PostMapping("/register")
-    public ResponseEntity<UserResponse> register(@RequestBody UserRequest userRequest){
+    public ResponseEntity<UserResponse> register(@Valid @RequestBody UserRequest userRequest){
         User user = userService.save(UserMapper.toUser(userRequest));
         return ResponseEntity.status(HttpStatus.CREATED)
         .body(UserMapper.toUserResponse(user));
     }
     @PostMapping("/login")
-    public ResponseEntity <LoginResponse> login(@RequestBody LoginRequest request){
+    public ResponseEntity <LoginResponse> login(@Valid @RequestBody LoginRequest request){
         try{
             UsernamePasswordAuthenticationToken userAndPass = new UsernamePasswordAuthenticationToken(request.email(),request.password());
             Authentication authenticate = authenticationManager.authenticate(userAndPass);

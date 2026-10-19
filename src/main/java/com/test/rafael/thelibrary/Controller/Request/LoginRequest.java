@@ -1,4 +1,11 @@
 package com.test.rafael.thelibrary.Controller.Request;
 
-public record LoginRequest(String username, String email, String password) {
+import jakarta.validation.constraints.NotBlank;
+
+public record LoginRequest(
+    String username,
+    String email,
+    @NotBlank(message = "Password is required")
+    String password
+) {
 }

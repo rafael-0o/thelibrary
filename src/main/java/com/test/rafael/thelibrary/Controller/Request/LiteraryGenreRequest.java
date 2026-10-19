@@ -1,5 +1,7 @@
 package com.test.rafael.thelibrary.Controller.Request;
 
-import jakarta.validation.constraints.NotEmpty;
-public record LiteraryGenreRequest(@NotEmpty(message = "Name is required") String name) {
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+public record LiteraryGenreRequest(@NotBlank(message = "Name is required") @Size(max = 50, message = "Name must be at most 50 characters") String name) {
 }
+

@@ -10,8 +10,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
-import java.util.List;
 import java.util.Optional;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @RestController
 @RequiredArgsConstructor
@@ -28,11 +30,9 @@ public class BookController {
     }
 
     @GetMapping("/get")
-    public ResponseEntity<List<BookResponse>> getAll(){
-        List<BookResponse> books=bookService.getAll()
-                .stream()
-                .map(BookMapper::toBookResponse)
-                .toList();
+    public ResponseEntity<Page<BookResponse>> getAll(Pageable pageable){
+        Page<BookResponse> books = bookService.getAll(pageable)
+                .map(BookMapper::toBookResponse);
         return ResponseEntity.ok(books);
     }
     @GetMapping("/get/{id}")
@@ -42,9 +42,8 @@ public class BookController {
     }
     @PutMapping("/update/{id}")
     public ResponseEntity<BookResponse> update(@PathVariable Long id, @Valid @RequestBody BookRequest bookRequest){
-        return bookService.update(id,BookMapper.toBook(bookRequest))
-                .map(book -> ResponseEntity.ok(BookMapper.toBookResponse(book)))
-                .orElse(ResponseEntity.notFound().build());
+        Book book = bookService.update(id, BookMapper.toBook(bookRequest));
+        return ResponseEntity.ok(BookMapper.toBookResponse(book));
     }
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id){

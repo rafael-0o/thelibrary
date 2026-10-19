@@ -21,13 +21,13 @@ Projeto: **thelibrary** (Java 21 + Spring Boot 3.5.6 + Spring Security + JPA/Hib
 
 ---
 
-## 2) ALTO (segurança + robustez)
+## 2) ALTO (segurança + robustez) FEITO
 
 | Item | Arquivo | Problema | Sugestão |
 |---|---|---|---|
-| **2.1** | `V3__create_table_user.sql`, `Entity/User.java`, `UserService.java` | `email` não tem `UNIQUE`. Possível cadastrar múltiplos usuários com mesmo email. | Adicionar `UNIQUE (email)`. Considerar também `UNIQUE (username)`. Tratar `DataIntegrityViolationException` no registro com mensagem clara (409). |
-| **2.2** | `config/AplicationControllerAdvice.java` | Trata apenas `MethodArgumentNotValidException`. Faltam handlers para `UsernameOrPasswordInvalidException`, `EntityNotFoundException`, `DataIntegrityViolationException`, `MethodArgumentTypeMismatchException`. | Criar handlers com status corretos (401 p/ credenciais inválidas, 404 p/ não encontrado, 409 p/ conflito, 400 p/ geral). Renomear para `ApplicationControllerAdvice` (correção ortográfica). |
-| **2.3** | `Controller/Request/*.java` | Verificar anotações de validação. | Garantir validação em `UserRequest` (`@Email`, `@NotBlank`, `@Size` para senha). Em `BookRequest` validar `releaseDate` não futura, `rating` entre 0-5, tamanhos conforme entidade. |
+| **2.1** | `V3__create_table_user.sql`, `Entity/User.java`, `UserService.java` | `email` não tem `UNIQUE`. Possível cadastrar múltiplos usuários com mesmo email. | Adicionar `UNIQUE (email)`. Considerar também `UNIQUE (username)`. Tratar `DataIntegrityViolationException` no registro com mensagem clara (409). | FEITO
+| **2.2** | `config/AplicationControllerAdvice.java` | Trata apenas `MethodArgumentNotValidException`. Faltam handlers para `UsernameOrPasswordInvalidException`, `EntityNotFoundException`, `DataIntegrityViolationException`, `MethodArgumentTypeMismatchException`. | Criar handlers com status corretos (401 p/ credenciais inválidas, 404 p/ não encontrado, 409 p/ conflito, 400 p/ geral). Renomear para `ApplicationControllerAdvice` (correção ortográfica). | FEITO
+| **2.3** | `Controller/Request/*.java` | Verificar anotações de validação. | Garantir validação em `UserRequest` (`@Email`, `@NotBlank`, `@Size` para senha). Em `BookRequest` validar `releaseDate` não futura, `rating` entre 0-5, tamanhos conforme entidade. | FEITO
 | **2.4** | `application.yaml:9` | `spring.jpa.show-sql: true` exibe SQL completo (potencialmente com valores). | Desativar ou restringir fora de ambiente dev. Considerar `spring.jpa.properties.hibernate.format_sql=false`. |
 | **2.5** | `V5__create_table_user_books.sql` | Cria tabela `user_books` mas não há Entity/Repository/Service/Controller correspondente. | Se não for utilizada, remover migration. Se for feature planejada (ex.: "meus livros"), implementar modelo completo. |
 
