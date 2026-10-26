@@ -2,7 +2,7 @@ spring:
   thelibrary:
     security:
       enabled: true
-      secret: "admin"
+      secret: ${JWT_SECRET:my-super-secret-key-for-dev-only-change-in-prod}
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/thelibrary}
     username: ${DB_USER:admin}
@@ -16,7 +16,7 @@ spring:
       hibernate:
         format_sql: false
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
 
   flyway:
     enabled: true
@@ -24,3 +24,13 @@ spring:
     locations: classpath:db/migration
   config:
     import: optional:file:.env[.properties]
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    tryItOutEnabled: true
+    operationsSorter: method
+    tagsSorter: alpha

@@ -17,8 +17,8 @@ public class UserService {
         if (userRepository.existsByEmail(user.getEmail())) {
             throw new UserAlreadyExistsException("Email já cadastrado");
         }
-        if (userRepository.existsByUsername(user.getUsername())) {
-            throw new UserAlreadyExistsException("Username já cadastrado");
+        if (userRepository.existsByName(user.getName())) {
+            throw new UserAlreadyExistsException("Nome já cadastrado");
         }
         String password = user.getPassword();
         user.setPassword(passwordEncoder.encode(password));

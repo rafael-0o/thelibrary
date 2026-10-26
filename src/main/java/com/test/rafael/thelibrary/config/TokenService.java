@@ -21,7 +21,7 @@ public class TokenService {
         return JWT.create()
                 .withSubject(user.getEmail())
                 .withClaim("userId", user.getId())
-                .withClaim("name", user.getUsername())
+                .withClaim("name", user.getName())
                 .withExpiresAt(Instant.now().plusSeconds(86400))
                 .withIssuedAt(Instant.now())
                 .withIssuer("thelibrary")
@@ -33,7 +33,7 @@ public class TokenService {
             Algorithm algorithm = Algorithm.HMAC256(secret);
             DecodedJWT decodeJWT = JWT.require(algorithm).build().verify(token);
             return Optional.of(JWTUserData.builder().id(decodeJWT.getClaim("userId").asLong())
-            .username(decodeJWT.getClaim("name").asString())
+            .name(decodeJWT.getClaim("name").asString())
             .email(decodeJWT.getSubject())
             .build());
         } catch(JWTVerificationException ex){

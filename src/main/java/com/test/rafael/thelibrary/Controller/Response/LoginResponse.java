@@ -1,7 +1,11 @@
 package com.test.rafael.thelibrary.Controller.Response;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "Resposta com token JWT")
 public record LoginResponse(
-    String token
+        @Schema(description = "Token JWT para autenticação", example = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...")
+        String token
 ) {
     
 }

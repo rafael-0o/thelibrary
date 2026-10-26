@@ -9,7 +9,7 @@ import lombok.experimental.UtilityClass;
 public class UserMapper {
     public static User toUser (UserRequest userRequest){
         return User.builder()
-        .username(userRequest.username())
+        .name(userRequest.name())
         .email(userRequest.email())
         .password(userRequest.password())
         .build();
@@ -17,7 +17,7 @@ public class UserMapper {
     public static UserResponse toUserResponse (User user){
         return UserResponse.builder()
         .id(user.getId())
-        .username(user.getUsername())
+        .name(user.getName())
         .email(user.getEmail())
         .build();
     }

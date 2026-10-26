@@ -2,6 +2,7 @@ package com.test.rafael.thelibrary.Service;
 
 import com.test.rafael.thelibrary.Entity.Book;
 import com.test.rafael.thelibrary.Entity.LiteraryGenre;
+import com.test.rafael.thelibrary.Exception.BookInUseException;
 import com.test.rafael.thelibrary.Exception.BookNotFoundException;
 import com.test.rafael.thelibrary.Repository.BookRepository;
 import jakarta.transaction.Transactional;
@@ -31,8 +32,12 @@ public class BookService {
     public Optional<Book> getById(Long id){
         return bookRepository.findById(id);
     }
+    @Transactional 
     public void delete(Long id){
-        bookRepository.deleteById(id);
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() -> new BookNotFoundException("Livro não encontrado com id: " + id));
+        book.getLiteraryGenre().clear();
+        bookRepository.delete(book);
     }
     @Transactional
     public Book update(Long id, Book updatedBook){

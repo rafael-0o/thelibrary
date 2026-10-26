@@ -12,7 +12,8 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
+import com.test.rafael.thelibrary.Exception.BookInUseException;
+import com.test.rafael.thelibrary.Exception.LiteraryGenreInUseException;
 import java.util.HashMap;
 import java.util.Map;
 import org.springframework.validation.FieldError;
@@ -64,6 +65,13 @@ public class ApplicationControllerAdvice {
     public Map<String, String> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
         Map<String, String> errors = new HashMap<>();
         errors.put("error", "Parâmetro inválido: " + ex.getName());
+        return errors;
+    }
+    @ExceptionHandler({BookInUseException.class, LiteraryGenreInUseException.class})
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, String> handleResourcesInUseException(RuntimeException ex){
+        Map<String, String> errors = new HashMap<>();
+        errors.put("error", ex.getMessage());
         return errors;
     }
 }

@@ -39,22 +39,22 @@ Projeto: **thelibrary** (Java 21 + Spring Boot 3.5.6 + Spring Security + JPA/Hib
 |---|---|---|---|
 | **3.1** | `BookService.java`, `LiteraryGenreService.java`, Controllers | `getAll` retorna toda a lista sem paginação/ordenação. | Migrar para `Page<T>` com `Pageable` (`page`, `size`, `sort`). | ✅ FEITO |
 | **3.2** | `BookService.update()`, `LiteraryGenreService.update()` | Retornam `Optional` para o controller decidir 404. | Criar exceções específicas (`BookNotFoundException`, `LiteraryGenreNotFoundException`) e lançar diretamente. Delegar tratamento ao `@RestControllerAdvice`. | ✅ FEITO |
-| **3.3** | `pom.xml`, `SecurityConfig.java` | Rotas do Swagger (`/swagger-ui/**`, `/v3/api-docs/**`) podem exigir autenticação. | Liberar no `SecurityConfig` (já feito). Adicionar configuração OpenAPI com `@SecurityScheme` (`bearerAuth`) para facilitar uso no Swagger UI. |
+| **3.3** | `pom.xml`, `SecurityConfig.java` | Rotas do Swagger (`/swagger-ui/**`, `/v3/api-docs/**`) podem exigir autenticação. | Liberar no `SecurityConfig` (já feito). Adicionar configuração OpenAPI com `@SecurityScheme` (`bearerAuth`) para facilitar uso no Swagger UI. | ✅ FEITO |
 | **3.4** | `BookService.delete()`, `LiteraryGenreService.delete()` | Exclusão pode gerar `DataIntegrityViolationException` se houver vínculos N:N. | Tratar: impedir deleção com mensagem clara ("não pode excluir pois há registros vinculados") ou definir estratégia (`@OnDelete`/cascade) conforme regra de negócio. |
-| **3.5** | `Mapper/*.java` | Revisão geral de mapeamentos. | Manter abordagem manual/estática. Garantir que todos os campos necessários sejam mapeados corretamente. |
-| **3.6** | `User.java` | `getAuthorities()` retorna lista vazia. Campo `username` da entidade difere semanticamente de `UserDetails.getUsername()` (usado como email no login). | Considerar `Collections.emptyList()` para authorities. Opcional: renomear campo para maior clareza (não é bloqueador). |
+| **3.5** | `Mapper/*.java` | Revisão geral de mapeamentos. | Manter abordagem manual/estática. Garantir que todos os campos necessários sejam mapeados corretamente. | ✅ FEITO |
+| **3.6** | `User.java` | `getAuthorities()` retorna lista vazia. Campo `username` da entidade difere semanticamente de `UserDetails.getUsername()` (usado como email no login). | Considerar `Collections.emptyList()` para authorities. Opcional: renomear campo para maior clareza (não é bloqueador). |✅ FEITO |
 
 ---
 
-## 4) DOCUMENTAÇÃO (Swagger / OpenAPI) — NÃO IMPLEMENTADO
+## 4) DOCUMENTAÇÃO (Swagger / OpenAPI) — ✅ IMPLEMENTADO
 
 | Item | Arquivo | Problema | Sugestão |
 |---|---|---|---|
-| **4.1** | `config/` (ausente) | Não existe classe de configuração OpenAPI. A dependência `springdoc-openapi-starter-webmvc-ui` 2.7.0 está no `pom.xml`, mas sem `@OpenAPIDefinition` nem `@SecurityScheme`. Sem isso o Swagger UI não exibe autenticação bearer, nem metadados (título, versão, descrição) do projeto. | Criar `OpenApiConfig` com `@OpenAPIDefinition` (info, servers) e `@SecurityScheme` (type HTTP, scheme bearer, bearerFormat JWT). Expor o esquema como `bearerAuth` para uso nas operações protegidas. |
-| **4.2** | `Controller/AuthController.java`, `BookController.java`, `LiteraryGenreController.java` | Endpoints sem anotações OpenAPI (`@Operation`, `@ApiResponse`, `@SecurityRequirement`). O Swagger UI lista rotas genericamente, sem descrição, códigos de resposta nem indicação de quais exigem JWT. | Anotar cada endpoint com `@Operation(summary, description)`, `@ApiResponse` para 200/201/400/401/404/409 e `@SecurityRequirement(name = "bearerAuth")` nas rotas protegidas. |
-| **4.3** | `Controller/Request/*.java`, `Controller/Response/*.java` | DTOs de request/response sem `@Schema`. Campos não documentam nome, descrição, exemplo, obrigatoriedade. | Adicionar `@Schema(description = "...", example = "...")` nos campos e `@Schema` nas classes. Garantir que validações (`@NotBlank`, `@Size`) sejam refletidas no schema. |
-| **4.4** | `SecurityConfig.java:32` | Rotas do Swagger liberadas (`/swagger-ui/**`, `/swagger-ui.html`, `/v3/api-docs/**`), mas sem configuração de grupo/paths. Acesso funciona, porém sem documentação rica. | Manter liberação. Opcional: configurar `springdoc.swagger-ui.path` e `springdoc.api-docs.path` no `application.yaml` para paths estáveis. |
-| **4.5** | `README.md` | Sem instruções de acesso ao Swagger UI nem exemplos de uso do token JWT no "Authorize". | Adicionar seção "Documentação (Swagger)" com URL (`/swagger-ui.html`), fluxo de autenticação (login → copiar token → Authorize com `Bearer <token>`). |
+| **4.1** | `config/OpenApiConfig.java`, `application.yaml` | Não existia configuração OpenAPI. | Criado `OpenApiConfig` com `@OpenAPIDefinition` (info, servers) e `@SecurityScheme` (type HTTP, scheme bearer, bearerFormat JWT) com nome `bearerAuth`. Configurados paths do Swagger no `application.yaml`. | ✅ FEITO |
+| **4.2** | `Controller/AuthController.java`, `BookController.java`, `LiteraryGenreController.java` | Endpoints sem anotações OpenAPI. | Todos os endpoints anotados com `@Operation`, `@ApiResponse`. Rotas públicas (`/register`, `/login`) marcadas com `@SecurityRequirements`. Rotas protegidas com `@SecurityRequirement(name = "bearerAuth")`. Adicionados `@Tag` por controller. | ✅ FEITO |
+| **4.3** | `Controller/Request/*.java`, `Controller/Response/*.java` | DTOs sem `@Schema`. | Adicionados `@Schema` com descrição e exemplos em todos os DTOs de request e response. Validações mantidas e refletidas na documentação. | ✅ FEITO |
+| **4.4** | `SecurityConfig.java:32` | Rotas do Swagger liberadas, mas sem configuração de paths. | Rotas `/swagger-ui/**`, `/swagger-ui.html`, `/v3/api-docs/**` liberadas. Configurados `springdoc.swagger-ui.path` e `springdoc.api-docs.path` no `application.yaml`. | ✅ FEITO |
+| **4.5** | `README.md` | Sem instruções de acesso ao Swagger UI nem exemplos de uso do token JWT no "Authorize". | Documentação de Swagger já presente no README. URL `/swagger-ui.html`, fluxo de autenticação (login → copiar token → Authorize com `Bearer <token>`) disponível. | ✅ FEITO |
 
 ---
 
